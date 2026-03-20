@@ -1,16 +1,16 @@
 import css from "./SearchBox.module.css";
 
 interface SearchBoxProps {
-  onSubmit: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-function SearchBox({ onSubmit }: SearchBoxProps) {
+function SearchBox({ onChange }: SearchBoxProps) {
   return (
     <input
       className={css.input}
       type="text"
       placeholder="Search notes"
-      onChange={onSubmit}
+      onChange={onChange}
     />
   );
 }

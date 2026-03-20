@@ -1,9 +1,9 @@
 import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from "formik";
 import * as Yup from "yup";
-import css from "./NoteForm.module.css";
 import type { NoteCreate } from "../../types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createNote } from "../../services/noteService";
+import css from "./NoteForm.module.css";
 
 const initialValues: NoteCreate = {
   title: "",

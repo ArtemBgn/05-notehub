@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useEffect } from "react";
 import css from "./Modal.module.css";
 
@@ -24,7 +25,7 @@ function Modal({ onClose, children }: ModalProps) {
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
       className={css.backdrop}
       role="dialog"
@@ -32,7 +33,8 @@ function Modal({ onClose, children }: ModalProps) {
       onClick={handleBackdrop}
     >
       <div className={css.modal}>{children}</div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 export default Modal;

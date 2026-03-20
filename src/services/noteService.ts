@@ -1,7 +1,7 @@
 import axios from "axios";
 import type { Note, NoteCreate } from "../types/note";
 
-interface FetchNotesParams {
+interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
 }
@@ -16,8 +16,8 @@ const noteInstans = axios.create({
 export const fetchNotes = async (
   userQuery: string = "",
   userPage: number = 1,
-): Promise<FetchNotesParams> => {
-  const { data } = await noteInstans.get<FetchNotesParams>("/notes", {
+): Promise<FetchNotesResponse> => {
+  const { data } = await noteInstans.get<FetchNotesResponse>("/notes", {
     params: {
       search: userQuery,
       page: userPage,
@@ -29,7 +29,6 @@ export const fetchNotes = async (
 
 export const createNote = async (note: NoteCreate): Promise<Note> => {
   const { data } = await noteInstans.post<Note>("/notes", note);
-  /*{params: {note}}*/
   return data;
 };
 
